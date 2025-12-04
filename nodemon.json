@@ -1,0 +1,10 @@
+{
+  "watch": [
+    "src"
+  ],
+  "ignore": [
+    "*.log",
+    "node_modules",
+    "D:/DumpStack.log.tmp"
+  ]
+}
