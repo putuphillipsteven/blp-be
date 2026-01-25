@@ -15,7 +15,25 @@ Not only that, user that have a request, like, which photo that gonna be editted
 
 ## How to run this back end?
 
+### First of all
+
+Maybe this seems unecessary, but, dont forget to npm run install, ok.
+
+### Set development environment
+
+You can make a copy from .env.example to the new file .env
+
 ### Generate hexa key
 
 I'm gonna start from generate random hexa key.
 You need to run a command `openssl rand -hex 16`, i run this on `Git Bash`
+
+Copy and paste it to JWT secret key on .env
+
+### npx prisma migrate dev
+
+run command above to run the prisma migration
+
+### npm install -D typescript tsx @types/node
+
+Just install it, i dont know why, the prisma documentation said it
