@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import {Transaction, Transaction_Detail} from '@prisma/client';
+import {Transaction, Transaction_Detail} from '../../drivers/database/prisma';
 
 export interface GetTransactionReturnProps {
 	total: number;

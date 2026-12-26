@@ -1,4 +1,4 @@
-import { PrismaClient, Product } from '@prisma/client';
+import { prisma, PrismaClient, Product } from '../../drivers/database/prisma';
 import {
 	CreateProductProps,
 	DeleteProductProps,
@@ -13,7 +13,7 @@ export class ProductRepository implements ProductUseCases {
 	private prisma: PrismaClient;
 
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 	}
 
 	async getDetails(args: GetProductDetailsProps): Promise<Product | null> {

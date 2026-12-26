@@ -129,3 +129,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Prisma 7 generated client (run `npx prisma generate`)
+src/generated/

@@ -1,23 +1,19 @@
+import '../config/env';
 import request from 'supertest';
 import express from "express";
-import dotenv from "dotenv";
 import path from "path";
-import bodyParser from "body-parser";
 import cors from "cors";
 import router from "../router";
 import { errorHandler } from "../utils/error-handler";
 import {afterAll, beforeAll, describe, it, expect, jest, beforeEach} from "@jest/globals";
 
 
-dotenv.config({
-    path: path.resolve(__dirname, '../.env'), // Ensure the path is correct
-});
 
 const app = express();
 
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 
 app.use(express.json());
 

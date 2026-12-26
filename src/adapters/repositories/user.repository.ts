@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma, PrismaClient } from '../../drivers/database/prisma';
 import {
 	CreateUserProps,
 	GetUserDetailsProps,
@@ -40,7 +40,7 @@ export class UserRepository implements UserUseCases {
 	};
 
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 		this.whereFilter = {};
 	}
 

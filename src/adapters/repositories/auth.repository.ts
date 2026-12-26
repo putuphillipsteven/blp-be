@@ -1,21 +1,16 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma, PrismaClient } from '../../drivers/database/prisma';
 import {AuthUseCases, KeepLoginProps, LoginProps, RefreshTokenProps} from '../../use-cases/interfaces/auth.interface';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import {UserRepository} from "./user.repository";
 import {CustomJWTPayload} from "../../middleware/auth.middleware";
-import dotenv from "dotenv";
-import path from "path";
-dotenv.config({
-	path: path.resolve(__dirname, '../.env'),
-});
 
 export class AuthRepository implements AuthUseCases {
 	private prisma: PrismaClient;
 	private userRepository: UserRepository;
 
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 		this.userRepository = new UserRepository()
 	}
 

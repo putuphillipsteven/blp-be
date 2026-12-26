@@ -1,5 +1,5 @@
 import { TransactionRepository } from '../../adapters/repositories/transaction.repository';
-import { Transaction } from '@prisma/client';
+import { Transaction } from '../../drivers/database/prisma';
 import {
 	CreateTransactionWithDetailsProps,
 	GetTransactionFilters,

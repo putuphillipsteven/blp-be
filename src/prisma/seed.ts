@@ -1,6 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../drivers/database/prisma';
 
-const prisma = new PrismaClient();
 
 async function main() {
 	const manager = await prisma.role.upsert({

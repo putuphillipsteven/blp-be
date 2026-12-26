@@ -8,7 +8,7 @@ import {
 	ProductUseCases,
 	UpdateProductProps,
 } from '../interfaces/product.interface';
-import {Product} from "@prisma/client";
+import {Product} from "../../drivers/database/prisma";
 
 export class ProductInteractor implements ProductUseCases {
 	private repository: ProductRepository;

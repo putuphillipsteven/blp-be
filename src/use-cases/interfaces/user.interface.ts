@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { User } from '@prisma/client';
+import { User } from '../../drivers/database/prisma';
 import {PaginationDto} from "../../utils/dto/pagination.dto";
 
 export type UserDTO = Omit<

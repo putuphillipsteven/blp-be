@@ -1,4 +1,4 @@
-import { PrismaClient, Transaction } from '@prisma/client';
+import { prisma, PrismaClient, Transaction } from '../../drivers/database/prisma';
 
 import {
 	CreateTransactionWithDetailsProps,
@@ -13,7 +13,7 @@ export class TransactionRepository implements TransactionUseCases {
 	private prisma: PrismaClient;
 	private userRepository: UserRepository;
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 		this.userRepository = new UserRepository();
 	}
 

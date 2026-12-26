@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { Product } from '@prisma/client';
+import { Product } from '../../drivers/database/prisma';
 
 export interface ProductUseCases {
 	get(args: GetProductFilterProps): Promise<GetProductReturnProps | undefined>;

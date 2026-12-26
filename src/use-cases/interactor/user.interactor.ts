@@ -1,5 +1,5 @@
 import { UserRepository } from '../../adapters/repositories/user.repository';
-import { User } from '@prisma/client';
+import { User } from '../../drivers/database/prisma';
 import {
 	CreateUserProps,
 	GetUserDetailsProps,
