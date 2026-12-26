@@ -10,7 +10,8 @@
 		"dev": "npx nodemon --watch src"
 	},
 	"prisma": {
-		"seed": "ts-node prisma/seed.ts"
+		"schema": "src/prisma/schema.prisma",
+		"seed": "ts-node src/prisma/seed.ts"
 	},
 	"keywords": [],
 	"author": "",

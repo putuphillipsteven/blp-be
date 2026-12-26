@@ -15,25 +15,33 @@ Not only that, user that have a request, like, which photo that gonna be editted
 
 ## How to run this back end?
 
-### First of all
+### 1. Install dependencies
 
-Maybe this seems unecessary, but, dont forget to npm run install, ok.
+```bash
+npm install
+```
 
-### Set development environment
+### 2. Set development environment
 
-You can make a copy from .env.example to the new file .env
+Copy `.env.example` to a new file `.env` and fill in the values. `.env` is ignored by git, keep every secret there.
 
-### Generate hexa key
+Generate the JWT secret key (run it on `Git Bash`) and paste it to `JWT_SECRET_KEY`:
 
-I'm gonna start from generate random hexa key.
-You need to run a command `openssl rand -hex 16`, i run this on `Git Bash`
+```bash
+openssl rand -hex 32
+```
 
-Copy and paste it to JWT secret key on .env
+### 3. Migrate and seed the database
 
-### npx prisma migrate dev
+The Prisma schema lives in `src/prisma/schema.prisma`; `package.json` points Prisma there, so the commands need no `--schema` flag.
 
-run command above to run the prisma migration
+```bash
+npx prisma migrate dev   # apply migrations
+npx prisma db seed       # roles, genders, status, sample users & products
+```
 
-### npm install -D typescript tsx @types/node
+### 4. Run
 
-Just install it, i dont know why, the prisma documentation said it
+```bash
+npm run dev
+```
