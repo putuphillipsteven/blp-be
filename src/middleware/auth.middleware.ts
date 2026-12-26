@@ -1,5 +1,5 @@
 import { NextFunction,  Response } from 'express';
-import jwt, {JwtPayload} from 'jsonwebtoken';
+import jwt, {JsonWebTokenError, JwtPayload, TokenExpiredError} from 'jsonwebtoken';
 import {
 	VerifyTokenWithUserProps
 } from '../use-cases/interfaces/auth.interface';
@@ -21,26 +21,24 @@ export class AuthMiddleware {
 
 			token = token.split(' ')[1];
 
-			if (token === 'null' || !token) {
+			if (!token || token === 'null' || token === 'undefined') {
 				return res.status(401).send({message: 'Unauthorized Token'});
 			}
 
-			const verifiedUser = jwt.verify(token, process.env.JWT_SECRET_KEY || '');
-
-			req.user = verifiedUser;
-
-			const accessTokenExpiredAt = req.user.exp;
-
-			const getTimeAccessTokenExpiredAt = accessTokenExpiredAt * 1000;
-
-			const getTimeNow = new Date(Date.now()).getTime();
-
-			if(getTimeAccessTokenExpiredAt < getTimeNow) {
-				return res.status(401).send({ message: 'Expired Token' });
-			}
+			// jwt.verify also rejects expired tokens (exp claim) by throwing TokenExpiredError.
+			req.user = jwt.verify(token, process.env.JWT_SECRET_KEY || '');
 
 			next();
 		} catch (error: any) {
+			// TokenExpiredError extends JsonWebTokenError, so check it first.
+			if (error instanceof TokenExpiredError) {
+				return res.status(401).send({ message: 'Expired Token' });
+			}
+
+			if (error instanceof JsonWebTokenError) {
+				return res.status(401).send({ message: 'Unauthorized Token' });
+			}
+
 			return res.status(500).send({ message: 'Internal Server Error' });
 		}
 	}
