@@ -44,7 +44,7 @@ router.patch(
 );
 
 router.delete(
-	'v1/products/:id',
+	'/v1/products/:id',
 	AuthMiddleware.verifyToken,
 	AuthMiddleware.isEmployeeOrManager,
 	controller.delete.bind(controller),
