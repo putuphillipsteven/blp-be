@@ -1,6 +1,6 @@
 # blp-be
 
-REST API for Birulangit Photography POS: Express 4 + TypeScript (CommonJS) + Prisma 5 + MySQL.
+REST API for adna, a multi-tenant POS: Express 5 + TypeScript 6 (CommonJS output, `module: nodenext`) + Prisma 7 + MySQL.
 Domain, the contract with the frontend, and the git workflow: see `../CLAUDE.md` (exists only in the local workspace).
 
 ## Architecture
@@ -23,14 +23,16 @@ src/use-cases/interfaces/<x>.interface.ts     → args/return types, *UseCases a
 
 ## Prisma
 
-- The schema sits in a non-default location: `src/prisma/schema.prisma`. `package.json` (`prisma.schema`) points the CLI there; seed is `src/prisma/seed.ts`.
+- `prisma.config.ts` points the CLI at `src/prisma/schema.prisma`, `src/prisma/migrations/` and the seed (`tsx src/prisma/seed.ts`), and loads `.env` for the CLI.
+- Prisma 7 generates the client into `src/generated/prisma/` (git-ignored; `npm install` runs `prisma generate`). Import the client and model types from `src/drivers/database/prisma.ts`, which exports one shared `prisma` instance on the MariaDB driver adapter; never `new PrismaClient()` elsewhere and never import from `@prisma/client`.
+- Stay on Prisma 7.x: Prisma 8 supports MySQL only as Early Access (Prisma 7 is maintained until June 2028).
 - Migrations live in `src/prisma/migrations/`, created with `migrate dev --name <snake_case>`. Existing migrations are append-only; every change is a new migration.
 - Conventions: `snake_case` columns, `Pascal_Snake` models (`Product_Category`), soft delete via `deleted_at`.
 - `src/prisma/seed.ts` upserts with fixed ids; Role ids (1 Manager, 2 Employee, 3 Customer) are referenced directly by `AuthMiddleware`.
 
 ## Env
 
-- `src/index.ts` loads `.env` from the `blp-be/` root. Template: `.env.example`.
+- `src/config/env.ts` loads `.env` from the `blp-be/` root; import it first in any entry point (index, tests). Template: `.env.example`.
 - Secrets live only in `.env` (git-ignored).
 
 ## Tests

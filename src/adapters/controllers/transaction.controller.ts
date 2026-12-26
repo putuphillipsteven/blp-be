@@ -6,7 +6,7 @@ import {
 	UpdateTransactionProps,
 } from '../../use-cases/interfaces/transaction.interface';
 import { TransactionInteractor } from '../../use-cases/interactor/transaction.interactor';
-import { Transaction } from '@prisma/client';
+import { Transaction } from '../../drivers/database/prisma';
 import { RequestWithUserProps } from '../../use-cases/interfaces/auth.interface';
 import {ResponseHandler} from "../../utils/response-handler";
 

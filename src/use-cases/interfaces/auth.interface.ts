@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { User } from '@prisma/client';
+import { User } from '../../drivers/database/prisma';
 
 export interface VerifyTokenWithUserProps extends Request {
 	user?: any;

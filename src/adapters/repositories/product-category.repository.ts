@@ -1,4 +1,4 @@
-import { PrismaClient, Product_Category } from '@prisma/client';
+import { prisma, PrismaClient, Product_Category } from '../../drivers/database/prisma';
 import {
 	GetProductCategoryReturnProps,
 	CreateProductCategoryProps,
@@ -13,7 +13,7 @@ export class ProductCategoryRepository implements ProductCategoryUseCases {
 	private prisma: PrismaClient;
 
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 	}
 
 	async isChildrenExist(id: number) {

@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import {Product_Image} from "@prisma/client";
+import {Product_Image} from "../../drivers/database/prisma";
 
 export interface IProductImageController {
 	onCreateProductImage(req: Request, res: Response, next: NextFunction): Promise<any | undefined>;

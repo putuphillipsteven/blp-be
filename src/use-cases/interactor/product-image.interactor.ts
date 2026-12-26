@@ -3,7 +3,7 @@ import {
 	DeleteProductImageProps,
 	ProductImageUseCases,
 } from '../interfaces/product-image.interface';
-import { Product_Image } from '@prisma/client';
+import { Product_Image } from '../../drivers/database/prisma';
 import { ProductImageRepository } from '../../adapters/repositories/product-image.repository';
 
 export class ProductImageInteractor implements ProductImageUseCases {

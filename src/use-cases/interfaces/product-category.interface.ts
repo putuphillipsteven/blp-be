@@ -1,4 +1,4 @@
-import { Product_Category } from '@prisma/client';
+import { Product_Category } from '../../drivers/database/prisma';
 import { NextFunction, Request, Response } from 'express';
 
 export interface IProductCategoryController {

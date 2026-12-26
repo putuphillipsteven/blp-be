@@ -1,15 +1,15 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma, PrismaClient } from '../../drivers/database/prisma';
 import {
 	CreateProductImageProps,
 	DeleteProductImageProps,
 	ProductImageUseCases,
 } from '../../use-cases/interfaces/product-image.interface';
-import { Product_Image } from '@prisma/client';
+import { Product_Image } from '../../drivers/database/prisma';
 
 export class ProductImageRepository implements ProductImageUseCases {
 	private prisma: PrismaClient;
 	constructor() {
-		this.prisma = new PrismaClient();
+		this.prisma = prisma;
 	}
 	async create(args: CreateProductImageProps): Promise<Product_Image | undefined> {
 		try {
